@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ISTAGRAM WITH NUMBER — BEST HACKER</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Courier New", Courier, monospace;
+      background:#000;
+      color:#e6e6e6;
+      overflow:hidden;
+    }
+    canvas{position:fixed;left:0;top:0;z-index:-1}
+    .wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .panel{
+      width:420px; background:rgba(0,0,0,0.65); border:1px solid rgba(255,0,0,0.7);
+      border-radius:12px; padding:20px; box-shadow:0 10px 40px rgba(0,0,0,0.7); text-align:center;
+    }
+    h1{ color: #00ff00; font-size:28px; margin-bottom:6px; letter-spacing:1px }
+    .owner { color: #ff2222; font-size:16px; font-weight:900; margin-bottom:8px; letter-spacing:1px; text-transform:uppercase; }
+    h2{ color: #ff3333; font-size:18px; margin-bottom:14px; letter-spacing:1px }
+
+    .box { background: rgba(10,10,10,0.55); padding:16px; border-radius:10px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.03); text-align:left; }
+    label{ display:block; font-size:12px; color:#bdbdbd; margin-bottom:6px }
+    input[type="text"]{
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid #222; background:#0f0f0f; color:#fff; font-size:14px; outline:none;
+    }
+    .display-row{ display:flex; gap:10px; align-items:center; margin-top:12px; }
+    .display-col{ flex:1 }
+    .num-card{ background:rgba(24,24,24,0.6); border:1px dashed rgba(0,255,0,0.18); padding:10px; border-radius:8px; color:#00ff66; font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .target-card{ background:rgba(24,12,12,0.6); border:1px dashed rgba(255,0,0,0.18); padding:10px; border-radius:8px; color:#ff6666; font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .small{ font-size:12px; color:#bbb }
+    .copy-btn{ padding:6px 8px; border-radius:6px; border:0; background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:13px; }
+    .note{ font-size:13px; color:#ff2222; margin-top:10px; text-align:center; font-weight:700; }
+
+    @media (max-width:460px){ .panel{ width:94%; padding:16px } }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div class="wrap">
+    <div class="panel" role="main" aria-labelledby="title">
+      <h1 id="title">ISTAGRAM WITH NUMBER</h1>
+      <div class="owner">SYSTEM HACKER</div>
+      <h2>BEST HACKER</h2>
+
+      <div class="box" aria-label="username-box">
+        <label for="username">Username (sirf username डालो)</label>
+        <input id="username" type="text" placeholder="उदाहरण: rohut@56" autocomplete="off" />
+
+        <!-- displayed numbers -->
+        <div id="results" style="margin-top:12px; display:none">
+          <div class="display-row">
+            <div class="display-col">
+              <div class="num-card" id="assocCard" role="status" aria-live="polite">
+                <div>
+                  <div class="small">Associated phone (demo)</div>
+                  <div id="assocNum">+91 ••• ••• ••••</div>
+                </div>
+                <div style="text-align:right">
+                  <button class="copy-btn" id="copyAssoc">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="display-row">
+            <div class="display-col">
+              <div class="target-card" id="targetCard">
+                <div>
+                  <div class="small">TARGET NUMBER</div>
+                  <div id="targetNum">+91 ••• ••• ••••</div>
+                </div>
+                <div style="text-align:right">
+                  <button class="copy-btn" id="copyTarget">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="note">
+          — 𝐒𝐘𝐒𝐓𝐄𝐌 𝐇𝐀𝐂𝐊𝐄𝐑: <span style="color:#ff2222;font-weight:900;">SYSTEM HACKER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Matrix background
+    (function matrixEffect(){
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+      function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize(); window.addEventListener('resize', resize);
+
+      const letters = "01HACKER@#%$<>/\\|".split('');
+      const fontSize = 14;
+      let columns = Math.floor(canvas.width / fontSize);
+      let drops = new Array(columns).fill(1);
+      function resetDrops(){ columns = Math.floor(canvas.width / fontSize); drops = new Array(columns).fill(1); }
+      window.addEventListener('resize', resetDrops);
+
+      function draw(){
+        ctx.fillStyle = "rgba(0,0,0,0.06)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.font = fontSize + "px monospace";
+        ctx.fillStyle = "#ff2a2a";
+        for(let i=0;i<drops.length;i++){
+          const text = letters[Math.floor(Math.random()*letters.length)];
+          ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+          if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i]=0;
+          drops[i]++;
+        }
+      }
+      setInterval(draw, 45);
+    })();
+
+    // deterministic djb2 hash
+    function djb2(str){
+      let h = 5381;
+      for(let i=0;i<str.length;i++){ h = ((h<<5)+h) + str.charCodeAt(i); h = h & 0xFFFFFFFF; }
+      return h >>> 0;
+    }
+    function generatePhone(username){
+      const u = username.trim().toLowerCase();
+      if(u.length === 0) return "";
+      const h = djb2(u);
+      const firstDigits = [6,7,8,9];
+      const first = firstDigits[h % firstDigits.length];
+      const rem = (h % 1000000000).toString().padStart(9,'0');
+      const mobile = first.toString() + rem;
+      return "+91 " + mobile.slice(0,1) + mobile.slice(1,4) + " " + mobile.slice(4,7) + " " + mobile.slice(7);
+    }
+
+    // elements
+    const usernameInput = document.getElementById('username');
+    const results = document.getElementById('results');
+    const assocNum = document.getElementById('assocNum');
+    const targetNum = document.getElementById('targetNum');
+    const copyAssoc = document.getElementById('copyAssoc');
+    const copyTarget = document.getElementById('copyTarget');
+
+    // live show on input (no password field)
+    function handleLive(){
+      const user = usernameInput.value.trim();
+      if(!user){
+        results.style.display = 'none';
+        return;
+      }
+      const phone = generatePhone(user);
+      assocNum.innerText = phone;
+      targetNum.innerText = phone;
+      results.style.display = 'block';
+      flash(assocNum); flash(targetNum);
+    }
+    usernameInput.addEventListener('input', handleLive);
+    usernameInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); } });
+
+    // copy helpers
+    function copyText(text, btn){
+      if(!navigator.clipboard){ alert('Copy unsupported'); return; }
+      navigator.clipboard.writeText(text).then(()=>{ const old = btn.innerText; btn.innerText = 'Copied'; setTimeout(()=> btn.innerText = old, 1000); }).catch(()=> alert('Copy failed')); 
+    }
+    copyAssoc.addEventListener('click', ()=> copyText(assocNum.innerText, copyAssoc));
+    copyTarget.addEventListener('click', ()=> copyText(targetNum.innerText, copyTarget));
+
+    function flash(el){
+      const orig = el.style.transition;
+      el.style.transition = 'transform 0.12s ease, opacity 0.12s';
+      el.style.transform = 'scale(1.02)';
+      el.style.opacity = '0.95';
+      setTimeout(()=>{ el.style.transform=''; el.style.opacity=''; el.style.transition = orig; }, 140);
+    }
+  </script>
+</body>
+</html>
